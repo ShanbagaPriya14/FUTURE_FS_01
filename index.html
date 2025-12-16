@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shanbaga Priya — Portfolio</title>
+  <meta name="description" content="Personal portfolio — Web Developer" />
+  <style>
+    /* Single-file neon/dark portfolio */
+    :root{
+      --bg:#071018;
+      --card:#0b1114;
+      --muted:#9aa9ad;
+      --accent-a:#04f6e0;
+      --accent-b:#8a4ef0;
+      --text:#dfeff1;
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(900px 400px at 10% 10%, rgba(12,30,32,0.45), transparent),
+                  linear-gradient(180deg,#071018 0%, #05070a 100%);
+      color:var(--text);
+      line-height:1.5;
+      padding:48px 36px 120px;
+    }
+
+    header{
+      position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;
+      padding:12px 36px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      backdrop-filter: blur(6px);z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;color:#051014;font-weight:800}
+    nav{display:flex;align-items:center;gap:20px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 6px;border-radius:6px}
+    nav a:hover{color:var(--text)}
+
+    /* HERO */
+    .hero{max-width:1100px;margin:110px auto 40px;display:grid;place-items:center;text-align:center;padding:40px}
+    .pre{color:var(--muted);margin-bottom:6px}
+    h1{font-size:72px;margin:6px 0;line-height:0.9;font-weight:800;text-shadow:0 8px 40px rgba(4,246,224,0.06)}
+    h1 .name-top{display:block;color:var(--text)}
+    h1 .name-bottom{display:block;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{color:var(--muted);font-size:18px;margin-top:12px}
+    .cta{display:flex;gap:18px;justify-content:center;margin-top:26px}
+    .btn{padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer;transition:all .18s ease;border:0}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#051014}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    /* Two-column container */
+    .container{max-width:1100px;margin:40px auto;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:start}
+
+    .card{background:rgba(255,255,255,0.02);padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow)}
+
+    .who h3{color:var(--accent-a);margin:0 0 12px}
+    .who p{color:var(--muted);line-height:1.7}
+
+    .tech{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .chip{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .icon{width:36px;height:36px;border-radius:8px;background:rgba(4,246,224,0.06);display:grid;place-items:center}
+
+    /* timeline style */
+    .timeline{padding:36px 18px 30px}
+    .timeline h2{text-align:center;font-size:32px}
+    .line{position:relative;height:420px;margin-top:30px}
+    .line::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:4px;height:100%;background:linear-gradient(180deg,var(--accent-a),var(--accent-b));border-radius:4px}
+    .event{position:relative;width:48%;padding:16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.03);margin:18px 0}
+    .left{left:0}
+    .right{left:52%}
+    .dot{position:absolute;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));top:16px}
+
+    /* projects */
+    .projects{max-width:1200px;margin:30px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{padding:20px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,0.03)}
+    .tags{display:flex;gap:8px;margin-top:12px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(4,246,224,0.04);border:1px solid rgba(4,246,224,0.12);color:var(--accent-a);font-weight:700}
+
+    /* contact */
+    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .contact-item{background:var(--card);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,0.03)}
+    form label{color:var(--muted);font-weight:600;margin-top:12px;display:block}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.25);color:var(--text)}
+    textarea{min-height:120px}
+    .send{padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#051014;font-weight:800;cursor:pointer;margin-top:12px}
+
+    footer{text-align:center;color:var(--muted);margin-top:40px}
+
+    @media (max-width:980px){
+      body{padding:30px 18px 100px}
+      .container{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      h1{font-size:48px}
+      .line{height:auto}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SPSK</div>
+      <span style="font-weight:700">SPSK</span>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="pre">Hello, I'm</div>
+      <h1>
+        <span class="name-top">Shanbaga Priya</span>
+        <span class="name-bottom">Siva Kumar</span>
+      </h1>
+      <div class="subtitle">Web Developer | Building Digital Experiences</div>
+      <div class="cta">
+        <button class="btn btn-primary" id="viewProjects">View Projects</button>
+        <button class="btn btn-ghost" id="getInTouch">Get in Touch</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <div class="card who">
+        <h3>Who I Am</h3>
+        <p>I'm a passionate web developer with a strong foundation in modern web technologies. I love creating beautiful, functional, and user-friendly digital experiences. I bring ideas to life through clean code and thoughtful design.</p>
+
+        <h4 style="color:var(--accent-b);margin-top:14px">Tech Stack</h4>
+        <div class="tech">
+          <div class="chip"><div class="icon">🌐</div><div><h4 style="margin:0">HTML</h4><small style="color:var(--muted)">Markup</small></div></div>
+          <div class="chip"><div class="icon">🎨</div><div><h4 style="margin:0">CSS</h4><small style="color:var(--muted)">Responsive</small></div></div>
+          <div class="chip"><div class="icon">⚡</div><div><h4 style="margin:0">JavaScript</h4><small style="color:var(--muted)">ES6+</small></div></div>
+          <div class="chip"><div class="icon">🐍</div><div><h4 style="margin:0">Python</h4><small style="color:var(--muted)">APIs</small></div></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 style="color:var(--accent-b)">Quick Info</h3>
+        <p><strong>Email:</strong> <span style="color:var(--muted)">shanbagapriyasivakumar@gmail.com</span></p>
+        <p><strong>Phone:</strong> <span style="color:var(--muted)">+91 8940424378</span></p>
+        <p><strong>GitHub:</strong> <span style="color:var(--muted)">ShanbagaPriya14</span></p>
+
+        <!-- DOWNLOAD RESUME: Ensure this file exists in same folder -->
+        <div style="margin-top:14px">
+          <!-- Update filename here if your PDF file is different -->
+          <a href="shanbagapriya Resume.pdf" download class="btn btn-primary" style="text-decoration:none;display:inline-block;">Download Resume</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="timeline card" style="max-width:1100px;margin:40px auto">
+      <h2>Experience & Education</h2>
+      <div class="line" aria-hidden="true">
+        <div class="dot" style="top:0"></div>
+
+        <div class="event left" style="top:24px">
+          <h3 style="margin:0 0 8px">Web Development Journey</h3>
+          <small style="color:var(--accent-b)">Self-Taught Developer — 2023 - Present</small>
+          <p style="color:var(--muted);margin-top:6px">Building expertise in modern web technologies through hands-on projects and continuous learning.</p>
+        </div>
+
+        <div class="dot" style="top:140px"></div>
+        <div class="event right" style="top:130px">
+          <h3 style="margin:0 0 8px">Project Development</h3>
+          <small style="color:var(--accent-b)">Personal Portfolio — 2024</small>
+          <p style="color:var(--muted);margin-top:6px">Created multiple web applications showcasing frontend and backend development skills.</p>
+        </div>
+
+        <div class="dot" style="top:260px"></div>
+        <div class="event left" style="top:260px">
+          <h3 style="margin:0 0 8px">Certifications</h3>
+          <small style="color:var(--accent-b)">Various Platforms — Ongoing</small>
+          <p style="color:var(--muted);margin-top:6px">Continuously expanding knowledge through online courses and certifications in web development.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="padding:40px 0;max-width:1200px;margin:0 auto">
+      <h2 style="text-align:center;font-size:32px">Featured Projects</h2>
+      <div class="projects" style="margin-top:18px">
+        <article class="project">
+          <h3>Portfolio Website</h3>
+          <p style="color:var(--muted)">A responsive portfolio website built with HTML, CSS and JavaScript showcasing skills and projects.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+
+        <article class="project">
+          <h3>OrderSync</h3>
+          <p style="color:var(--muted)">An order processing prototype using Python for multithreading and queue management.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Threads</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="max-width:1100px;margin:40px auto;">
+      <h2 style="text-align:center;font-size:32px">Get In Touch</h2>
+      <div class="contact-wrap" style="margin-top:18px">
+        <div>
+          <div class="contact-item">
+            <div style="width:44px;height:44px;border-radius:8px;background:rgba(4,246,224,0.06);display:grid;place-items:center">✉️</div>
+            <div><strong>Email</strong><div style="color:var(--muted)">shanbagapriyasivakumar@gmail.com</div></div>
+          </div>
+
+          <div class="contact-item" style="margin-top:10px">
+            <div style="width:44px;height:44px;border-radius:8px;background:rgba(4,246,224,0.06);display:grid;place-items:center">📞</div>
+            <div><strong>Phone</strong><div style="color:var(--muted)">+91 8940424378</div></div>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="your.email@example.com" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+
+          <button class="send" type="submit">✈️ Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <strong>Shanbaga Priya</strong> — Built with ❤️</p>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll buttons
+    document.getElementById('viewProjects').addEventListener('click', () => {
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('getInTouch').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Contact form handler (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill all fields');
+        return;
+      }
+      // In a real site, you would POST to your backend or use a service like EmailJS.
+      alert('Thanks, ' + name + '! Your message was sent (demo).');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
